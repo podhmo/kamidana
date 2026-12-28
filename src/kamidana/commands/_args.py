@@ -50,6 +50,16 @@ class _DataAction(argparse.Action):
             entries.append(("file", values))
 
 
+def positive_int(value: str) -> int:
+    try:
+        number = int(value)
+    except ValueError as e:
+        raise argparse.ArgumentTypeError("must be a positive integer") from e
+    if number <= 0:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return number
+
+
 def make_common_parser() -> argparse.ArgumentParser:
     """the option set shared by the kamidana and kamidana-batch commands."""
     parser = argparse.ArgumentParser()
@@ -89,6 +99,13 @@ def make_common_parser() -> argparse.ArgumentParser:
         default=True,
         help="raise an error when an undefined variable is used "
         "(jinja2.StrictUndefined; --no-strict-undefined renders it empty)",
+    )
+    parser.add_argument(
+        "--error-frames",
+        type=positive_int,
+        default=None,
+        metavar="N",
+        help="show only the last N template frames in gentle errors",
     )
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--quiet", action="store_true")

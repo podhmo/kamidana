@@ -1,5 +1,6 @@
 0.11.0
 
+- add `--error-frames N` to cap template frames in gentle CLI errors (#73)
 - add --data-json option: pass a literal JSON object as template data; -d/--data and --data-json merge in argv order, -i stdin still wins (#86)
 - add --strict-undefined option (#31); default to StrictUndefined, --no-strict-undefined opts out (#85)
 - load templates from python packages (#34); document '../' physical-path prefix and the template name spec

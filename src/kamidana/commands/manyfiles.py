@@ -18,7 +18,9 @@ def main() -> None:
     args = parser.parse_args()
     setup_logging(args)
 
-    with error_handler(debug=args.debug, quiet=args.quiet):
+    with error_handler(
+        debug=args.debug, quiet=args.quiet, error_frames=args.error_frames
+    ):
         loader = build_loader(args)
         driver_cls = import_symbol("kamidana.driver:BatchCommandDriver", cwd=True)
         driver = build_driver(driver_cls, loader, args)

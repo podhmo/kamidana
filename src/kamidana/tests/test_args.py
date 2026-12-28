@@ -35,3 +35,20 @@ def test_data_json_rejects_invalid_json() -> None:
     parser = make_common_parser()
     with pytest.raises(SystemExit):
         parser.parse_args(["--data-json", "{oops"])
+
+
+def test_error_frames_defaults_to_unlimited() -> None:
+    parser = make_common_parser()
+    assert parser.parse_args([]).error_frames is None
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "many"])
+def test_error_frames_requires_positive_integer(value: str) -> None:
+    parser = make_common_parser()
+    with pytest.raises(SystemExit):
+        parser.parse_args(["--error-frames", value])
+
+
+def test_error_frames_parses_positive_integer() -> None:
+    parser = make_common_parser()
+    assert parser.parse_args(["--error-frames", "5"]).error_frames == 5

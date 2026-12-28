@@ -13,7 +13,9 @@ __all__ = ["error_handler", "gentleerror", "highlight", "is_colorful"]
 
 
 @contextlib.contextmanager
-def error_handler(*, quiet: bool, debug: bool) -> t.Iterator[None]:
+def error_handler(
+    *, quiet: bool, debug: bool, error_frames: t.Optional[int] = None
+) -> t.Iterator[None]:
     try:
         yield
     except Exception as e:
@@ -24,7 +26,9 @@ def error_handler(*, quiet: bool, debug: bool) -> t.Iterator[None]:
             print(highlight(message, colorful=is_colorful()), file=sys.stderr)
         else:
             print(
-                gentleerror.translate_error(e, colorful=is_colorful()),
+                gentleerror.translate_error(
+                    e, colorful=is_colorful(), level=error_frames
+                ),
                 file=sys.stderr,
             )
         sys.exit(1)

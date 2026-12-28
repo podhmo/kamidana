@@ -38,7 +38,9 @@ def main() -> None:
     args = parser.parse_args()
     setup_logging(args)
 
-    with error_handler(debug=args.debug, quiet=args.quiet):
+    with error_handler(
+        debug=args.debug, quiet=args.quiet, error_frames=args.error_frames
+    ):
         loader = build_loader(args)
 
         if args.template is None and not (args.dump_context or args.list_info):

@@ -31,7 +31,7 @@ $ pip install kamidana
 usage: kamidana [-h] [--loader LOADER] [-d FILE] [--data-json JSON]
                   [--logging {CRITICAL,FATAL,ERROR,WARN,WARNING,INFO,DEBUG,NOTSET}] [-a ADDITIONALS] [-e EXTENSION]
                   [-i {yaml,json,toml,csv,tsv,raw,env,md,markdown,spreadsheet}] [-o OUTPUT_FORMAT]
-                  [--strict-undefined | --no-strict-undefined] [--debug] [--quiet] [--driver DRIVER] [--dump-context]
+                  [--strict-undefined | --no-strict-undefined] [--error-frames N] [--debug] [--quiet] [--driver DRIVER] [--dump-context]
                   [--list-info] [--dst DST]
                   [template]
 
@@ -52,6 +52,7 @@ usage: kamidana [-h] [--loader LOADER] [-d FILE] [--data-json JSON]
     --strict-undefined, --no-strict-undefined
                           raise an error when an undefined variable is used (jinja2.StrictUndefined; --no-strict-
                           undefined renders it empty)
+    --error-frames N      show only the last N template frames in gentle errors
     --debug
     --quiet
     --driver DRIVER       default: kamidana.driver:Driver
@@ -493,6 +494,7 @@ $ cd examples/batch && for f in /tmp/kamidana-batch-readme/*; do echo "== $f"; c
 - `--dump-context` -- dump the merged data instead of rendering
 - `--debug` -- re-raise errors with the full traceback (skip the gentle error)
 - `--quiet` -- print only the exception line on error
+- `--error-frames N` -- show only the last N template frames in gentle errors
 
 ### dumping the context
 
